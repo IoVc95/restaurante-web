@@ -1,0 +1,154 @@
+<div class="ticket-contenedor">
+
+    <div class="ticket-navegacion">
+        <a routerLink="/carta" class="nav-enlace">⬅ Volver a la carta</a>
+        <div class="nav-derecha">
+            @if (esPedidoGuardado()) {
+            <a routerLink="/ticket" class="nav-enlace">🛒 Ver ticket del carrito</a>
+            }
+            <a routerLink="/pedidos" class="nav-enlace">🧾 Ver pedidos realizados</a>
+        </div>
+    </div>
+
+    @if (cargando() && !pedidoRemoto()) {
+    <div class="ticket-estado">
+        <p>Cargando comprobante del pedido #{{ pedidoIdConsultado() }}...</p>
+    </div>
+    } @else if (errorCarga()) {
+    <div class="ticket-alerta-error">
+        <strong>Error al cargar el ticket</strong>
+        <p>{{ errorCarga() }}</p>
+        <a routerLink="/pedidos" class="btn-primario-ticket">Volver a Pedidos</a>
+    </div>
+    } @else {
+
+    @if (!esPedidoGuardado() && ticket().lineas.length > 0) {
+    <div class="ticket-controles-previos">
+        <div class="control-campo">
+            <label for="ticketMesa">Mesa:</label>
+            <input
+                id="ticketMesa"
+                type="number"
+                min="1"
+                max="50"
+                [ngModel]="pedidoService.mesaActual() ?? 1"
+                (ngModelChange)="cambiarMesa($event)"
+            />
+        </div>
+        <div class="control-campo control-cliente">
+            <label for="ticketCliente">Cliente:</label>
+            <input
+                id="ticketCliente"
+                type="text"
+                placeholder="Consumidor final"
+                [ngModel]="pedidoService.clienteActual()"
+                (ngModelChange)="cambiarCliente($event)"
+            />
+        </div>
+    </div>
+    }
+
+    @if (mensajeExito()) {
+    <div class="ticket-alerta-exito">✅ {{ mensajeExito() }}</div>
+    }
+
+    @if (errorEnvio()) {
+    <div class="ticket-alerta-error">⚠️ {{ errorEnvio() }}</div>
+    }
+
+    <article class="ticket-documento">
+
+        <header class="ticket-encabezado">
+            <h1>RESTAURANTE ITQ</h1>
+            @if (pedidoRemoto(); as pedido) {
+            <p>Comprobante de Orden #{{ pedido.id }}</p>
+            <span class="ticket-estado-badge">Estado: {{ pedido.estado }}</span>
+            } @else {
+            <p>Comprobante de pedido</p>
+            <span>Vista previa de tu orden actual</span>
+            }
+        </header>
+
+        <section class="ticket-datos">
+            <p><strong>Mesa:</strong> #{{ ticket().mesa }}</p>
+            <p>
+                <strong>Fecha:</strong>
+                {{ ticket().fecha | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+            <p>
+                <strong>Cliente:</strong>
+                {{ ticket().cliente ?? 'Consumidor final' }}
+            </p>
+        </section>
+
+        <div class="ticket-separador"></div>
+
+        <section class="ticket-productos">
+            <h2>DETALLE DEL PEDIDO</h2>
+
+            @if (ticket().lineas.length > 0) {
+
+            <div class="productos-cabecera">
+                <span>Producto</span>
+                <span>Cant.</span>
+                <span>Precio</span>
+            </div>
+
+            @for (linea of ticket().lineas; track linea.platoId) {
+            <div class="producto-fila">
+                <span>{{ linea.nombre | uppercase }}</span>
+                <span>{{ linea.cantidad }}</span>
+                <span>{{ linea.precio * linea.cantidad | currency:'USD' }}</span>
+            </div>
+            }
+
+            } @else {
+            <div class="ticket-vacio">
+                <p>No hay platos agregados al pedido.</p>
+                <a routerLink="/carta" class="btn-ir-carta">🍽️ Seleccionar platos en la Carta</a>
+            </div>
+            }
+        </section>
+
+        <div class="ticket-separador"></div>
+
+        <section class="ticket-totales">
+            <div>
+                <span>Subtotal:</span>
+                <strong>{{ ticket().subtotal | currency:'USD' }}</strong>
+            </div>
+
+            <div>
+                <span>IVA (15 %):</span>
+                <strong>{{ ticket().iva | currency:'USD' }}</strong>
+            </div>
+
+            <div class="ticket-total-final">
+                <span>TOTAL:</span>
+                <strong>{{ ticket().total | currency:'USD' }}</strong>
+            </div>
+        </section>
+
+        <footer class="ticket-pie">
+            <p>¡Gracias por su visita!</p>
+            <span>RESTAURANTE ITQ</span>
+        </footer>
+
+    </article>
+
+    @if (ticket().lineas.length > 0) {
+    <div class="ticket-acciones-pie">
+        <button type="button" (click)="imprimir()" class="btn-imprimir-ticket">
+            🖨️ Imprimir Ticket
+        </button>
+
+        @if (!esPedidoGuardado()) {
+        <button type="button" (click)="enviarOrdenDesdeTicket()" [disabled]="enviando()" class="btn-enviar-ticket">
+            @if (enviando()) { ⏳ Enviando... } @else { 🚀 Confirmar y Enviar Pedido }
+        </button>
+        }
+    </div>
+    }
+    }
+
+</div>

@@ -1,0 +1,97 @@
+<div class="carta-cabecera">
+    <div>
+        <h2>Nuestra Carta</h2>
+        <p class="subtitulo-seccion">Selecciona tus platos favoritos y añádelos a tu orden</p>
+    </div>
+    <div class="acciones-rapidas">
+        <a routerLink="/mesas" class="btn-secundario">🪑 Mesas & QR</a>
+        <a routerLink="/pedidos" class="btn-secundario">🧾 Ver Pedidos</a>
+        @if (pedido.cantidad() > 0) {
+        <a routerLink="/ticket" class="btn-secundario">🎫 Ver Ticket Actual</a>
+        }
+        <a routerLink="/platos" class="btn-secundario">📋 Platos (CRUD)</a>
+        <a routerLink="/platos/nuevo" class="btn-primario">➕ Agregar Plato</a>
+    </div>
+</div>
+
+@if (pedido.mesaActual()) {
+<div class="banner-mesa-qr">
+    <div class="banner-mesa-info">
+        <span class="icono-pin">📍</span>
+        <div>
+            <strong>Ordenando para la Mesa #{{ pedido.mesaActual() }}</strong>
+            <p>Mesa asignada mediante código QR. Tus pedidos se registrarán con este número.</p>
+        </div>
+    </div>
+    <div class="banner-mesa-acciones">
+        <a routerLink="/mesas" class="btn-cambiar-mesa">Cambiar de Mesa</a>
+        <button type="button" (click)="pedido.mesaActual.set(null)" class="btn-desvincular" title="Desvincular mesa actual">✕ Quitar</button>
+    </div>
+</div>
+}
+
+@if (platoService.cargando()) {
+<div class="estado-mensaje estado-cargando">
+    <div class="spinner"></div>
+    <p>Consultando el menú desde el backend (GET /platos)...</p>
+</div>
+}
+
+@if (platoService.error()) {
+<div class="alerta-error">
+    <div class="alerta-icono">⚠️</div>
+    <div class="alerta-contenido">
+        <strong>Aviso de conexión con el backend:</strong>
+        <p>{{ platoService.error() }}</p>
+        <div class="alerta-acciones">
+            <button type="button" (click)="platoService.cargar()" class="btn-reintentar">
+                🔄 Reintentar conexión
+            </button>
+            <button type="button" (click)="platoService.cargarDatosEjemplo()" class="btn-demo">
+                📦 Cargar datos de prueba
+            </button>
+        </div>
+    </div>
+</div>
+}
+
+<div class="carta-controles">
+    <nav class="pestanas">
+        @for (c of categorias(); track c.id) {
+        <button type="button" [class.activa]="c.id === categoriaActual()" (click)="categoriaActual.set(c.id)">
+            {{ c.nombre }}
+        </button>
+        }
+    </nav>
+
+    <div class="carta-buscador">
+        <app-buscador [(texto)]="busqueda" />
+    </div>
+</div>
+
+<div class="platos">
+    @for (plato of platosVisibles(); track plato.id) {
+    <app-tarjeta-plato
+        [plato]="plato"
+        [cantidad]="pedido.cantidadDe(plato)"
+        (agregar)="pedido.agregar($event)"
+        (quitar)="pedido.quitar($event)" />
+    } @empty {
+    <div class="sin-resultados">
+        <span class="icono-vacio">🍽️</span>
+        @if (busqueda().trim()) {
+        <p>No se encontraron platos que coincidan con "{{ busqueda() }}" en esta sección.</p>
+        <button type="button" (click)="busqueda.set('')" class="btn-limpiar">
+            Mostrar todos los de esta categoría
+        </button>
+        } @else {
+        <p>No hay platos disponibles en esta categoría por el momento.</p>
+        @if (platoService.platos().length === 0) {
+        <button type="button" (click)="platoService.cargarDatosEjemplo()" class="btn-limpiar">
+            📦 Cargar platos de ejemplo
+        </button>
+        }
+        }
+    </div>
+    }
+</div>

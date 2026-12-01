@@ -1,0 +1,151 @@
+<div class="pedidos-contenedor">
+    <header class="pedidos-cabecera">
+        <div>
+            <h2>🧾 Gestión de Pedidos</h2>
+            <p class="pedidos-subtitulo">
+                Monitoreo de comandas en tiempo real conectadas a <code>{{ pedidoService.url }}</code>
+            </p>
+        </div>
+        <div class="cabecera-acciones">
+            <button type="button" (click)="cargar()" class="btn-recargar" [disabled]="cargando()">
+                🔄 Actualizar
+            </button>
+            <a routerLink="/ticket" class="btn-ticket">
+                🎫 Ver Ticket Actual
+            </a>
+            <a routerLink="/carta" class="btn-nueva-orden">
+                🍽️ Tomar Orden en Carta
+            </a>
+            <a routerLink="/mesas" class="btn-mesas">
+                🪑 Ver Mesas & QR
+            </a>
+        </div>
+    </header>
+
+    @if (error()) {
+    <div class="alerta-error">
+        <div class="alerta-icono">⚠️</div>
+        <div class="alerta-info">
+            <strong>Aviso de conexión:</strong>
+            <p>{{ error() }}</p>
+            <button (click)="cargar()" class="btn-reintentar">🔄 Reintentar conexión</button>
+        </div>
+    </div>
+    }
+
+    @if (cargando()) {
+    <div class="estado-cargando">
+        <div class="spinner"></div>
+        <p>Consultando pedidos desde la API backend...</p>
+    </div>
+    } @else {
+
+    <!-- Métricas rápidas de pedidos -->
+    <div class="metricas-pedidos">
+        <div class="metrica-tarjeta">
+            <span class="metrica-valor">{{ pedidos().length }}</span>
+            <span class="metrica-etiqueta">Total Pedidos</span>
+        </div>
+        <div class="metrica-tarjeta metrica-recibidos">
+            <span class="metrica-valor">{{ contarPorEstado('Recibido') }}</span>
+            <span class="metrica-etiqueta">🟡 Recibidos</span>
+        </div>
+        <div class="metrica-tarjeta metrica-preparacion">
+            <span class="metrica-valor">{{ contarPorEstado('En preparación') }}</span>
+            <span class="metrica-etiqueta">🟠 En preparación</span>
+        </div>
+        <div class="metrica-tarjeta metrica-listos">
+            <span class="metrica-valor">{{ contarPorEstado('Listo') }}</span>
+            <span class="metrica-etiqueta">🟢 Listos</span>
+        </div>
+        <div class="metrica-tarjeta metrica-entregados">
+            <span class="metrica-valor">{{ contarPorEstado('Entregado') }}</span>
+            <span class="metrica-etiqueta">✔️ Entregados</span>
+        </div>
+    </div>
+
+    <!-- Lista / Grilla de pedidos -->
+    <div class="grilla-pedidos">
+        @for (p of pedidos(); track p.id) {
+        <article class="tarjeta-pedido" [class.completado]="p.estado === 'Entregado'">
+            <div class="tarjeta-header">
+                <div>
+                    <span class="numero-pedido">Orden #{{ p.id }}</span>
+                    <span class="mesa-badge">🪑 Mesa {{ p.mesa }}</span>
+                </div>
+                <span class="estado-badge" [class]="claseEstado(p.estado)">
+                    {{ p.estado }}
+                </span>
+            </div>
+
+            <div class="fecha-pedido">
+                🕒 {{ p.fecha | date:'d/M/yyyy, h:mm a' }}
+            </div>
+
+            <div class="lineas-pedido">
+                <h4>Detalle de Platos:</h4>
+                <ul class="lista-items">
+                    @for (linea of p.lineas; track $index) {
+                    <li class="item-fila">
+                        <span class="item-cantidad">{{ linea.cantidad }}x</span>
+                        <span class="item-nombre">{{ linea.nombre || ('Plato #' + linea.platoId) }}</span>
+                        <span class="item-precio">{{ (linea.precio * linea.cantidad) | currency }}</span>
+                    </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="totales-pedido">
+                <div class="fila-subtotal">
+                    <span>Subtotal:</span>
+                    <span>{{ p.subtotal | currency }}</span>
+                </div>
+                <div class="fila-iva">
+                    <span>IVA (15%):</span>
+                    <span>{{ p.iva | currency }}</span>
+                </div>
+                <div class="fila-total">
+                    <strong>Total:</strong>
+                    <strong>{{ p.total | currency }}</strong>
+                </div>
+            </div>
+
+            <div class="tarjeta-acciones">
+                @if (p.estado === 'Recibido') {
+                <button type="button" (click)="avanzarEstado(p)" class="btn-estado btn-preparar"
+                    [disabled]="actualizandoId() === p.id">
+                    🍳 Pasar a "En preparación"
+                </button>
+                } @else if (p.estado === 'En preparación') {
+                <button type="button" (click)="avanzarEstado(p)" class="btn-estado btn-listo" [disabled]="actualizandoId() === p.id">
+                    🔔 Marcar como "Listo"
+                </button>
+                } @else if (p.estado === 'Listo') {
+                <button type="button" (click)="avanzarEstado(p)" class="btn-estado btn-entregar"
+                    [disabled]="actualizandoId() === p.id">
+                    ✅ Entregar al cliente
+                </button>
+                } @else {
+                <div class="estado-finalizado">
+                    ✔️ Pedido completado y entregado
+                </div>
+                }
+                <a [routerLink]="['/ticket', p.id]" class="btn-ver-ticket-orden">
+                    🎫 Ver / Imprimir Ticket
+                </a>
+            </div>
+        </article>
+        } @empty {
+        <div class="pedidos-vacio">
+            <span class="icono-vacio">🍽️</span>
+            <h3>No hay pedidos registrados</h3>
+            <p>Los pedidos creados por los clientes o mozos aparecerán aquí en tiempo real.</p>
+            <div class="vacio-acciones">
+                <a routerLink="/carta" class="btn-nueva-orden">Ir a la Carta y Ordenar</a>
+                <a routerLink="/mesas" class="btn-mesas">Ver Códigos QR de Mesas</a>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

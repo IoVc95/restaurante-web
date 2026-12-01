@@ -1,1 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tipografía cargada vía index.html */
+
+:root {
+    /* Paleta institucional del restaurante */
+    --verde: #183A32;
+    --verde-claro: #285448;
+    --crema: #F7F3EA;
+    --terracota: #C96F45;
+    --mostaza: #D8A64A;
+    --carbon: #292D2A;
+    --gris: #777C77;
+    --blanco: #FFFFFF;
+
+    /* Elementos visuales */
+    --radio: 16px;
+    --sombra: 0 5px 20px rgba(24, 58, 50, 0.08);
+    --sombra-hover: 0 12px 28px rgba(24, 58, 50, 0.14);
+}
+
+/* Configuración general */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--crema);
+    color: var(--carbon);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Tipografía */
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--verde);
+}
+
+p {
+    color: var(--gris);
+}
+
+button {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* Selección de texto */
+::selection {
+    background-color: var(--verde);
+    color: var(--blanco);
+}
+
+/* Barra de desplazamiento */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--crema);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B8C2B9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--verde);
+}

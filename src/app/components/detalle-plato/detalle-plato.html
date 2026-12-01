@@ -1,0 +1,148 @@
+<div class="detalle-contenedor">
+    <div class="barra-navegacion-superior">
+        <a routerLink="/platos" class="enlace-volver">⬅ Volver a Gestión de Platos</a>
+        <a routerLink="/carta" class="enlace-carta">🍽️ Ir a la Carta</a>
+    </div>
+
+    @if (cargando()) {
+    <div class="estado-cargando">
+        <div class="spinner"></div>
+        <p>Cargando información del plato...</p>
+    </div>
+    } @else if (errorMensaje()) {
+    <div class="alerta-error">
+        <h3>Error al consultar el plato</h3>
+        <p>{{ errorMensaje() }}</p>
+        <a routerLink="/platos" class="btn-regresar">Regresar a la lista de platos</a>
+    </div>
+    } @else if (plato(); as p) {
+    <article class="tarjeta-detalle">
+        <header class="detalle-header">
+            <div class="header-info">
+                <span class="badge-categoria tag-cat-{{ p.categoriaId }}">
+                    {{ platoService.obtenerNombreCategoria(p.categoriaId) }}
+                </span>
+                <span class="plato-id">ID: #{{ p.id }}</span>
+            </div>
+
+            <h2>{{ p.nombre | uppercase }}</h2>
+        </header>
+
+        <section class="detalle-cuerpo">
+            <div class="precio-destacado">
+                <span class="etiqueta-precio">Precio por porción:</span>
+                <strong class="valor-precio">{{ p.precio | currency:'USD' }}</strong>
+            </div>
+
+            <div class="seccion-descripcion">
+                <h4>Descripción y detalles</h4>
+                <p>{{ p.descripcion }}</p>
+            </div>
+
+            <!-- Ingredientes del plato -->
+            <div class="seccion-ingredientes">
+                <h4>Ingredientes</h4>
+
+                @if (p.ingredientes?.length) {
+                <ul>
+                    @for (ingrediente of p.ingredientes; track ingrediente) {
+                    <li>{{ ingrediente }}</li>
+                    }
+                </ul>
+                } @else {
+                <p>No se han registrado ingredientes.</p>
+                }
+            </div>
+
+            <!-- Información nutricional y preparación -->
+            <div class="seccion-info">
+                <h4>Información del plato</h4>
+
+                <p>
+                    <strong>Calorías:</strong>
+                    {{ p.info?.calorias ?? 'No disponible' }}
+                </p>
+
+                <p>
+                    <strong>Tiempo de preparación:</strong>
+                    {{ p.info?.minutosPreparacion ?? 'No disponible' }}
+                    @if (p.info?.minutosPreparacion != null) {
+                    minutos
+                    }
+                </p>
+
+                <p>
+                    <strong>Picante:</strong>
+                    {{ p.info?.picante == null
+                    ? 'No disponible'
+                    : (p.info?.picante ? 'Sí' : 'No') }}
+                </p>
+            </div>
+
+            <div class="info-endpoint">
+                <span>Endpoint de origen:</span>
+                <code>GET {{ platoService.url }}/{{ p.id }}</code>
+            </div>
+        </section>
+
+        <footer class="detalle-acciones">
+            <div class="acciones-pedido">
+                <button type="button" (click)="agregarAlPedido()" [disabled]="pedido.cantidadDe(p) >= 10" class="btn-pedido">
+                    🛒 Añadir al pedido ({{ pedido.cantidadDe(p) }} en orden)
+                </button>
+                @if (pedido.cantidadDe(p) > 0) {
+                <button type="button" (click)="quitarDelPedido()" class="btn-quitar-detalle" title="Quitar una unidad">
+                    − Quitar 1
+                </button>
+                <a routerLink="/ticket" class="btn-ticket-detalle">
+                    🧾 Ver Ticket
+                </a>
+                }
+            </div>
+
+            <div class="acciones-crud">
+                <a [routerLink]="['/platos/editar', p.id]" class="btn-editar">
+                    ✏️ Editar plato
+                </a>
+
+                <button type="button" (click)="confirmarEliminar()" class="btn-eliminar">
+                    🗑️ Eliminar plato
+                </button>
+            </div>
+        </footer>
+    </article>
+    }
+
+    <!-- Modal de confirmación para eliminar -->
+    @if (mostrarModalEliminar()) {
+    <div class="modal-fondo">
+        <div class="modal-caja">
+            <h3>¿Eliminar plato?</h3>
+
+            <p>
+                ¿Estás seguro de que deseas eliminar permanentemente
+                <strong>"{{ plato()?.nombre }}"</strong>?
+            </p>
+
+            <p class="modal-aviso">
+                Se ejecutará
+                <code>DELETE {{ platoService.url }}/{{ plato()?.id }}</code>.
+            </p>
+
+            <div class="modal-acciones">
+                <button (click)="cancelarEliminar()" class="btn-cancelar" [disabled]="eliminando()">
+                    Cancelar
+                </button>
+
+                <button (click)="ejecutarEliminar()" class="btn-confirmar-eliminar" [disabled]="eliminando()">
+                    @if (eliminando()) {
+                    Eliminando...
+                    } @else {
+                    Sí, eliminar
+                    }
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>

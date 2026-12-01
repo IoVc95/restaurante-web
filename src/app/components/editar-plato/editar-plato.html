@@ -1,0 +1,86 @@
+<div class="formulario-contenedor">
+    <div class="formulario-tarjeta">
+        <div class="formulario-cabecera">
+            <span class="icono-formulario">✏️</span>
+            <h2>Editar Plato #{{ platoId() }}</h2>
+            <p>Se enviará una petición <code>PUT {{ platoService.url }}/{{ platoId() }}</code> al backend</p>
+        </div>
+
+        @if (cargando()) {
+        <div class="estado-cargando">
+            <div class="spinner"></div>
+            <p>Consultando datos del plato en la API...</p>
+        </div>
+        } @else {
+            @if (errorMensaje()) {
+            <div class="alerta-error">
+                <span>⚠️ {{ errorMensaje() }}</span>
+            </div>
+            }
+
+            <form (ngSubmit)="guardar()" class="formulario">
+                <div class="campo">
+                    <label for="nombre">Nombre del plato *</label>
+                    <input 
+                        id="nombre"
+                        type="text" 
+                        [ngModel]="nombre()" 
+                        (ngModelChange)="nombre.set($event)"
+                        name="nombre"
+                        required
+                    />
+                </div>
+
+                <div class="fila-dos-columnas">
+                    <div class="campo">
+                        <label for="categoria">Categoría *</label>
+                        <select 
+                            id="categoria"
+                            [ngModel]="categoriaId()" 
+                            (ngModelChange)="categoriaId.set($event)"
+                            name="categoriaId"
+                            required>
+                            @for (cat of categorias(); track cat.id) {
+                            <option [ngValue]="cat.id">{{ cat.nombre }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="precio">Precio ($ USD) *</label>
+                        <input 
+                            id="precio"
+                            type="number" 
+                            step="0.01" 
+                            min="0.01" 
+                            [ngModel]="precio()" 
+                            (ngModelChange)="precio.set($event)"
+                            name="precio"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Descripción del plato *</label>
+                    <textarea 
+                        id="descripcion"
+                        rows="4" 
+                        [ngModel]="descripcion()" 
+                        (ngModelChange)="descripcion.set($event)"
+                        name="descripcion"
+                        required>
+                    </textarea>
+                </div>
+
+                <div class="formulario-botones">
+                    <a routerLink="/platos" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar" [disabled]="guardando()">
+                        @if (guardando()) { Guardando cambios... } @else { 💾 Guardar Cambios }
+                    </button>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+

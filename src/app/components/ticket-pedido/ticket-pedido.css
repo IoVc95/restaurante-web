@@ -1,0 +1,324 @@
+.ticket-contenedor {
+    max-width: 750px;
+    margin: 10px auto 35px auto;
+    padding: 10px 20px;
+}
+
+.ticket-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.nav-derecha {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nav-enlace {
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-enlace:hover {
+    color: var(--terracota);
+}
+
+.ticket-controles-previos {
+    max-width: 520px;
+    margin: 0 auto 18px auto;
+    background: var(--blanco);
+    border: 1px solid #EAE5D9;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--sombra);
+}
+
+.control-campo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-campo label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.control-campo input {
+    border: 1px solid #D5CEBE;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 14px;
+    color: var(--carbon);
+}
+
+.control-campo input[type='number'] {
+    width: 72px;
+    font-weight: 700;
+}
+
+.control-cliente {
+    flex: 1;
+    min-width: 180px;
+}
+
+.control-cliente input {
+    width: 100%;
+}
+
+.ticket-documento {
+    max-width: 520px;
+    margin: auto;
+    padding: 32px;
+    background: #ffffff;
+    color: #252525;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(24, 58, 50, 0.12);
+    border: 1px solid #EAE5D9;
+}
+
+.ticket-encabezado {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.ticket-encabezado h1 {
+    margin: 0;
+    letter-spacing: 2px;
+    font-size: 25px;
+    color: var(--verde);
+}
+
+.ticket-encabezado p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: var(--carbon);
+}
+
+.ticket-encabezado span {
+    color: #777;
+    font-size: 13px;
+}
+
+.ticket-estado-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #EAE5D9;
+    color: var(--verde) !important;
+    font-weight: 700;
+}
+
+.ticket-datos p {
+    margin: 9px 0;
+    color: var(--carbon);
+}
+
+.ticket-separador {
+    border-top: 1px dashed #aaa;
+    margin: 22px 0;
+}
+
+.ticket-productos h2 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: var(--verde);
+}
+
+.productos-cabecera,
+.producto-fila {
+    display: grid;
+    grid-template-columns: 1fr 55px 105px;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.productos-cabecera {
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+
+.producto-fila {
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.productos-cabecera span:last-child,
+.producto-fila span:last-child {
+    text-align: right;
+}
+
+.productos-cabecera span:nth-child(2),
+.producto-fila span:nth-child(2) {
+    text-align: center;
+}
+
+.ticket-vacio {
+    text-align: center;
+    color: #777;
+    padding: 20px 0;
+}
+
+.btn-ir-carta,
+.btn-primario-ticket {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--terracota);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-ir-carta:hover,
+.btn-primario-ticket:hover {
+    background: #af5c37;
+}
+
+.ticket-totales div {
+    display: flex;
+    justify-content: space-between;
+    margin: 13px 0;
+}
+
+.ticket-total-final {
+    padding-top: 15px;
+    border-top: 2px solid var(--verde);
+    font-size: 20px;
+    color: var(--verde);
+}
+
+.ticket-pie {
+    text-align: center;
+    margin-top: 35px;
+    color: #666;
+}
+
+.ticket-pie p {
+    font-weight: bold;
+    color: var(--verde);
+}
+
+.ticket-pie span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.ticket-acciones-pie {
+    max-width: 520px;
+    margin: 20px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-imprimir-ticket {
+    padding: 11px 20px;
+    border-radius: 9px;
+    border: 1px solid #D5CEBE;
+    background: var(--blanco);
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-imprimir-ticket:hover {
+    background: #EAE5D9;
+}
+
+.btn-enviar-ticket {
+    padding: 11px 22px;
+    border-radius: 9px;
+    border: none;
+    background: var(--terracota);
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-enviar-ticket:hover:not(:disabled) {
+    background: #af5c37;
+    transform: translateY(-1px);
+}
+
+.ticket-estado,
+.ticket-alerta-error,
+.ticket-alerta-exito {
+    max-width: 520px;
+    margin: 0 auto 16px auto;
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.ticket-estado {
+    background: var(--blanco);
+    border: 1px solid #EAE5D9;
+}
+
+.ticket-alerta-error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+.ticket-alerta-exito {
+    background: #D4EDDA;
+    color: #155724;
+    border: 1px solid #C3E6CB;
+    font-weight: 600;
+}
+
+@media print {
+    .ticket-navegacion,
+    .ticket-controles-previos,
+    .ticket-acciones-pie {
+        display: none !important;
+    }
+
+    .ticket-documento {
+        box-shadow: none;
+        border: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .ticket-contenedor {
+        padding: 10px;
+    }
+
+    .ticket-documento {
+        padding: 20px 14px;
+    }
+
+    .ticket-navegacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .productos-cabecera,
+    .producto-fila {
+        grid-template-columns: 1fr 40px 90px;
+        font-size: 12px;
+    }
+}

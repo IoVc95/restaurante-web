@@ -1,0 +1,166 @@
+<div class="mesas-contenedor">
+    <header class="mesas-cabecera">
+        <div>
+            <h2>🪑 Mesas & Códigos QR</h2>
+            <p class="mesas-subtitulo">
+                Generación dinámica de códigos QR conectados al endpoint <code>{{ mesaService.url }}/&#123;id&#125;/qr</code>
+            </p>
+        </div>
+        <div class="cabecera-acciones">
+            <button type="button" (click)="recargar()" class="btn-sec-cabecera" [disabled]="mesaService.cargando()">
+                🔄 Actualizar
+            </button>
+            <button type="button" (click)="abrirCrearMesa()" class="btn-nueva-mesa">
+                ➕ Agregar Mesa
+            </button>
+        </div>
+    </header>
+
+    @if (mesaService.error()) {
+    <div class="alerta-backend">
+        <div class="alerta-icono">⚠️</div>
+        <div class="alerta-info">
+            <strong>Aviso de conexión:</strong>
+            <p>{{ mesaService.error() }} Se están mostrando las mesas locales en modo de prueba.</p>
+            <button type="button" (click)="recargar()" class="btn-reintentar">🔄 Reintentar conexión con API</button>
+        </div>
+    </div>
+    }
+
+    @if (mesaService.cargando()) {
+    <div class="estado-cargando">
+        <div class="spinner"></div>
+        <p>Cargando información de mesas y códigos QR...</p>
+    </div>
+    } @else {
+    <div class="grilla-mesas">
+        @for (m of mesaService.mesas(); track m.id) {
+        <article class="tarjeta-mesa">
+            <div class="tarjeta-mesa-header">
+                <h3>Mesa #{{ m.numero }}</h3>
+                <span class="badge-capacidad">👥 {{ m.capacidad }} personas</span>
+            </div>
+
+            <div class="qr-marco">
+                @if (tieneErrorQr(m.id)) {
+                <div class="qr-fallback">
+                    <span class="icono-qr">📱</span>
+                    <p>QR Mesa {{ m.numero }}</p>
+                    <small>Inicia el backend .NET para cargar el PNG de la API</small>
+                </div>
+                } @else {
+                <img
+                    [src]="mesaService.obtenerUrlQr(m.id)"
+                    alt="Código QR de la Mesa {{ m.numero }}"
+                    class="qr-imagen"
+                    (error)="marcarQrError(m.id)"
+                    loading="lazy"
+                />
+                }
+            </div>
+
+            <div class="info-url">
+                <span class="etiqueta-url">Enlace codificado en el QR:</span>
+                <code class="texto-url">{{ obtenerUrlFrontend(m.numero) }}</code>
+            </div>
+
+            <div class="acciones-mesa">
+                <button type="button" (click)="abrirCartaMesa(m.numero)" class="btn-probar" title="Simular que el cliente escaneó el QR de esta mesa">
+                    📱 Abrir Carta (Mesa {{ m.numero }})
+                </button>
+                <div class="botones-secundarios">
+                    <button type="button" (click)="descargarQr(m)" class="btn-sec" title="Descargar PNG">
+                        📥 Descargar
+                    </button>
+                    <button type="button" (click)="imprimirMesa(m)" class="btn-sec" title="Imprimir letrero para la mesa">
+                        🖨️ Imprimir
+                    </button>
+                    <button type="button" (click)="solicitarEliminar(m)" class="btn-sec btn-eliminar-mesa" title="Eliminar mesa">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+        </article>
+        } @empty {
+        <div class="vacio">
+            <p>No hay mesas registradas aún.</p>
+            <button type="button" (click)="abrirCrearMesa()" class="btn-nueva-mesa">Registrar primera mesa</button>
+        </div>
+        }
+    </div>
+    }
+
+    <!-- Modal para agregar mesa -->
+    @if (mostrarModalCrear()) {
+    <div class="modal-fondo">
+        <div class="modal-caja">
+            <h3>Registrar Nueva Mesa</h3>
+            <p class="modal-sub">Se enviará una petición <code>POST {{ mesaService.url }}</code></p>
+
+            @if (errorModal()) {
+            <div class="alerta-error-modal">
+                {{ errorModal() }}
+            </div>
+            }
+
+            <form (ngSubmit)="guardarMesa()" class="form-mesa">
+                <div class="campo">
+                    <label for="numeroMesa">Número de Mesa *</label>
+                    <input
+                        id="numeroMesa"
+                        type="number"
+                        min="1"
+                        [ngModel]="nuevoNumero()"
+                        (ngModelChange)="nuevoNumero.set($event)"
+                        name="numeroMesa"
+                        required
+                    />
+                </div>
+
+                <div class="campo">
+                    <label for="capacidadMesa">Capacidad (comensales) *</label>
+                    <input
+                        id="capacidadMesa"
+                        type="number"
+                        min="1"
+                        max="30"
+                        [ngModel]="nuevaCapacidad()"
+                        (ngModelChange)="nuevaCapacidad.set($event)"
+                        name="capacidadMesa"
+                        required
+                    />
+                </div>
+
+                <div class="modal-acciones">
+                    <button type="button" (click)="cerrarCrearMesa()" class="btn-cancelar" [disabled]="guardando()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar" [disabled]="guardando()">
+                        @if (guardando()) { Guardando... } @else { 💾 Guardar Mesa }
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    }
+
+    <!-- Modal para confirmar eliminación de mesa -->
+    @if (mesaAEliminar()) {
+    <div class="modal-fondo">
+        <div class="modal-caja">
+            <h3>¿Eliminar Mesa #{{ mesaAEliminar()?.numero }}?</h3>
+            <p class="modal-sub">
+                Se ejecutará <code>DELETE {{ mesaService.url }}/{{ mesaAEliminar()?.id }}</code> en la API.
+            </p>
+            <div class="modal-acciones">
+                <button type="button" (click)="cancelarEliminar()" class="btn-cancelar" [disabled]="eliminando()">
+                    Cancelar
+                </button>
+                <button type="button" (click)="ejecutarEliminar()" class="btn-confirmar-eliminar" [disabled]="eliminando()">
+                    @if (eliminando()) { Eliminando... } @else { Sí, eliminar }
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>

@@ -1,0 +1,124 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+/* Encabezado */
+header {
+    width: 100%;
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 24px 6% 0 6%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.header-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.marca-enlace {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.marca-icono {
+    font-size: 38px;
+    line-height: 1;
+}
+
+/* Título principal */
+header h1 {
+    margin: 0;
+    color: var(--blanco);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.marca-subtitulo {
+    margin: 3px 0 0 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Barra de navegación interna */
+.barra-navegacion {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.barra-navegacion a {
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.barra-navegacion a:hover {
+    color: var(--blanco);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px 6px 0 0;
+}
+
+.barra-navegacion a.activo {
+    color: var(--blanco);
+    border-bottom-color: var(--mostaza);
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 6px 6px 0 0;
+}
+
+/* Contenido principal */
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 6%;
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5% 0 5%;
+    }
+
+    .header-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    main {
+        padding: 24px 5%;
+    }
+
+    .barra-navegacion {
+        gap: 4px;
+    }
+
+    .barra-navegacion a {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}

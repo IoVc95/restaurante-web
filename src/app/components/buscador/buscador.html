@@ -1,0 +1,14 @@
+<div class="buscador">
+    <span class="buscador-icono">🔍</span>
+    <input 
+        #caja 
+        type="search" 
+        placeholder="Buscar plato o ingrediente…" 
+        [value]="texto()"
+        (input)="texto.set(caja.value)" 
+        (keyup.escape)="limpiar()" 
+    />
+    @if (texto()) {
+    <button type="button" (click)="limpiar()" title="Limpiar búsqueda">✕ Limpiar</button>
+    }
+</div>

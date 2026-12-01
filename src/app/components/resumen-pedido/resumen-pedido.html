@@ -1,0 +1,161 @@
+<div class="resumen">
+    <div class="resumen-info">
+        <span class="icono-carrito">🛒</span>
+        <span>{{ pedido.cantidad() }} {{ pedido.cantidad() === 1 ? 'plato' : 'platos' }}</span>
+        <span class="separador">·</span>
+        <span class="monto-total">{{ pedido.totalConIva() | currency:'USD' }}</span>
+        @if (pedido.mesaActual()) {
+        <span class="badge-mesa-resumen">Mesa {{ pedido.mesaActual() }}</span>
+        }
+    </div>
+
+    @if (pedido.cantidad() > 0) {
+    <div class="resumen-botones">
+        <button type="button" (click)="abrirModal()" class="btn-ordenar" title="Revisar y enviar pedido a cocina">
+            🚀 Enviar Pedido
+        </button>
+        <a routerLink="/ticket" class="btn-ticket" title="Ver comprobante o ticket del pedido actual">
+            🎫 Ticket
+        </a>
+        <button type="button" (click)="pedido.vaciar()" class="btn-vaciar" title="Vaciar selección">
+            Vaciar
+        </button>
+    </div>
+    }
+</div>
+
+<!-- Modal para Confirmar y Enviar Pedido -->
+@if (mostrarModal()) {
+<div class="modal-fondo">
+    <div class="modal-caja">
+        <div class="modal-cabecera">
+            <h3>🍽️ Confirmar Pedido de la Mesa</h3>
+            <button type="button" (click)="cerrarModal()" class="btn-cerrar-x">✕</button>
+        </div>
+
+        @if (mensajeExito()) {
+        <div class="alerta-exito">
+            <span class="icono-exito">🎉</span>
+            <div>
+                <strong>¡Pedido registrado con éxito!</strong>
+                <p>{{ mensajeExito() }}</p>
+            </div>
+            <div class="exito-acciones">
+                <button type="button" (click)="irATicketPedido()" class="btn-ver-ticket-exito">
+                    🎫 Ver Ticket #{{ ultimoPedidoId() }}
+                </button>
+                <button type="button" (click)="irAPedidos()" class="btn-ir-pedidos">
+                    🧾 Ver en Pedidos
+                </button>
+                <button type="button" (click)="cerrarModal()" class="btn-continuar">
+                    Seguir navegando
+                </button>
+            </div>
+        </div>
+        } @else {
+
+        @if (errorEnvio()) {
+        <div class="alerta-error-modal">
+            ⚠️ {{ errorEnvio() }}
+        </div>
+        }
+
+        <div class="mesa-selector-fila">
+            <div class="campo-inline">
+                <label for="mesaNumeroInput"><strong>Mesa:</strong></label>
+                <div class="input-mesa-wrapper">
+                    <span class="prefijo-mesa">🪑 #</span>
+                    <input
+                        id="mesaNumeroInput"
+                        type="number"
+                        min="1"
+                        max="50"
+                        [ngModel]="mesaNumero()"
+                        (ngModelChange)="mesaNumero.set($event)"
+                        name="mesaNumero"
+                        required
+                    />
+                </div>
+            </div>
+            <div class="campo-inline campo-cliente">
+                <label for="clienteInput"><strong>Cliente:</strong></label>
+                <input
+                    id="clienteInput"
+                    type="text"
+                    placeholder="Consumidor final"
+                    [ngModel]="clienteNombre()"
+                    (ngModelChange)="clienteNombre.set($event)"
+                    name="clienteNombre"
+                    class="input-cliente"
+                />
+            </div>
+            @if (pedido.mesaActual()) {
+            <small class="nota-qr">Mesa activa: #{{ pedido.mesaActual() }}</small>
+            }
+        </div>
+
+        <div class="tabla-items-wrapper">
+            <table class="tabla-items">
+                <thead>
+                    <tr>
+                        <th>Plato</th>
+                        <th class="col-centrada">Cant.</th>
+                        <th class="col-derecha">P. Unit.</th>
+                        <th class="col-derecha">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of pedido.items(); track item.plato.id) {
+                    <tr>
+                        <td class="nombre-plato">{{ item.plato.nombre }}</td>
+                        <td class="col-centrada">
+                            <div class="controles-cant">
+                                <button type="button" (click)="pedido.quitar(item.plato)" class="btn-cant" title="Quitar uno">−</button>
+                                <span class="num-cant">{{ item.cantidad }}</span>
+                                <button type="button" (click)="pedido.agregar(item.plato)" [disabled]="item.cantidad >= 10" class="btn-cant" title="Agregar uno">+</button>
+                            </div>
+                        </td>
+                        <td class="col-derecha">{{ item.plato.precio | currency:'USD' }}</td>
+                        <td class="col-derecha valor-destacado">{{ (item.plato.precio * item.cantidad) | currency:'USD' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="desglose-totales">
+            <div class="desglose-fila">
+                <span>Subtotal neto:</span>
+                <span>{{ pedido.total() | currency:'USD' }}</span>
+            </div>
+            <div class="desglose-fila">
+                <span>IVA (15% Ecuador):</span>
+                <span>{{ pedido.iva() | currency:'USD' }}</span>
+            </div>
+            <div class="desglose-fila fila-total-final">
+                <strong>Total a pagar:</strong>
+                <strong>{{ pedido.totalConIva() | currency:'USD' }}</strong>
+            </div>
+        </div>
+
+        <div class="modal-pie">
+            <button type="button" (click)="cerrarModal()" class="btn-cancelar" [disabled]="enviando()">
+                Cerrar
+            </button>
+            <button
+                type="button"
+                (click)="confirmarPedido()"
+                class="btn-confirmar"
+                [disabled]="enviando() || pedido.cantidad() === 0"
+            >
+                @if (enviando()) {
+                ⏳ Enviando pedido a cocina...
+                } @else {
+                🚀 Confirmar y Enviar Pedido
+                }
+            </button>
+        </div>
+        }
+    </div>
+</div>
+}

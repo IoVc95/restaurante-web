@@ -1,0 +1,361 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.carta-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.carta-cabecera h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.subtitulo-seccion {
+    margin: 4px 0 0 0;
+    color: var(--gris);
+    font-size: 15px;
+}
+
+.acciones-rapidas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--terracota);
+    color: var(--blanco);
+    padding: 10px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-primario:hover {
+    background: #af5c37;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(201, 111, 69, 0.3);
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 10px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-secundario:hover {
+    background: var(--verde-claro);
+    transform: translateY(-2px);
+}
+
+/* Alerta de conexión / error */
+.alerta-error {
+    display: flex;
+    gap: 14px;
+    background: #FFF3CD;
+    border: 1px solid #FFEAA7;
+    border-left: 5px solid var(--mostaza);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    color: #664D03;
+}
+
+.alerta-icono {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.alerta-contenido strong {
+    font-size: 15px;
+}
+
+.alerta-contenido p {
+    margin: 4px 0 10px 0;
+    color: #554400;
+    font-size: 14px;
+}
+
+.alerta-acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-reintentar, .btn-demo {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-reintentar {
+    background: var(--verde);
+    color: var(--blanco);
+}
+
+.btn-demo {
+    background: #E2E3E5;
+    color: #383D41;
+}
+
+.btn-reintentar:hover, .btn-demo:hover {
+    opacity: 0.88;
+}
+
+/* Estado de carga */
+.estado-cargando {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--blanco);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: var(--verde);
+    font-weight: 500;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(24, 58, 50, 0.2);
+    border-top-color: var(--verde);
+    border-radius: 50%;
+    animation: giro 0.8s linear infinite;
+}
+
+@keyframes giro {
+    to { transform: rotate(360deg); }
+}
+
+/* Controles de la carta (Pestañas y Buscador) */
+.carta-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.carta-buscador {
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+/* Navegación de categorías */
+.pestanas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+/* Botones de categorías */
+.pestanas button {
+    padding: 11px 24px;
+    border: 1px solid #E4DED2;
+    border-radius: 30px;
+    background: var(--blanco);
+    color: var(--carbon);
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+/* Efecto al pasar el cursor */
+.pestanas button:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+    transform: translateY(-2px);
+}
+
+/* Categoría seleccionada */
+.pestanas button.activa {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+    box-shadow: 0 4px 12px rgba(24, 58, 50, 0.18);
+}
+
+/* Cuadrícula de platos */
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+/* Mensaje de categoría vacía */
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    padding: 40px;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    color: var(--gris);
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.mensaje-vacio p {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+}
+
+.btn-crear-vacio, .btn-limpiar-busqueda {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.btn-crear-vacio:hover, .btn-limpiar-busqueda:hover {
+    background: var(--verde-claro);
+}
+
+/* Adaptación para tablets */
+@media (max-width: 850px) {
+    .grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 550px) {
+    .grilla {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .pestanas {
+        gap: 8px;
+    }
+
+    .pestanas button {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .carta-cabecera {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .carta-controles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .carta-buscador {
+        max-width: 100%;
+    }
+}
+
+
+/* Banner de Mesa Activa desde QR */
+.banner-mesa-qr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: linear-gradient(135deg, #183A32, #264e43);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(24, 58, 50, 0.15);
+}
+
+.banner-mesa-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icono-pin {
+    font-size: 24px;
+}
+
+.banner-mesa-info strong {
+    font-size: 15px;
+    color: var(--mostaza);
+}
+
+.banner-mesa-info p {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #D5CEBE;
+}
+
+.banner-mesa-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-cambiar-mesa {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.btn-cambiar-mesa:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-desvincular {
+    background: rgba(201, 111, 69, 0.3);
+    color: #FFFFFF;
+    border: 1px solid rgba(201, 111, 69, 0.5);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-desvincular:hover {
+    background: var(--terracota);
+}

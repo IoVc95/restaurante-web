@@ -1,0 +1,153 @@
+<div class="crud-contenedor">
+    <header class="crud-cabecera">
+        <div>
+            <h2>Gestión de Platos (CRUD)</h2>
+            <p class="crud-subtitulo">
+                Operaciones completas conectadas al endpoint <code>{{ platoService.url }}</code>
+            </p>
+        </div>
+        <div class="cabecera-acciones">
+            <a routerLink="/platos/nuevo" class="btn-nuevo">
+                ➕ Crear Nuevo Plato
+            </a>
+        </div>
+    </header>
+
+    @if (mensajeExito()) {
+    <div class="alerta-exito">
+        <span>✅ {{ mensajeExito() }}</span>
+    </div>
+    }
+
+    @if (platoService.error()) {
+    <div class="alerta-backend">
+        <div class="alerta-icono">⚠️</div>
+        <div class="alerta-info">
+            <strong>Estado del backend (.NET):</strong>
+            <p>{{ platoService.error() }}</p>
+            <div class="alerta-botones">
+                <button (click)="platoService.cargar()" class="btn-secundario-alerta">
+                    🔄 Reintentar conexión
+                </button>
+                <button (click)="platoService.cargarDatosEjemplo()" class="btn-demo-alerta">
+                    📦 Usar datos de prueba
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Barra de búsqueda y filtros -->
+    <div class="barra-filtros">
+        <div class="campo-busqueda">
+            <app-buscador [(texto)]="busqueda" />
+        </div>
+
+        <div class="filtro-categorias">
+            <button 
+                [class.activo]="categoriaSeleccionada() === 'todas'"
+                (click)="categoriaSeleccionada.set('todas')">
+                Todas ({{ platoService.platos().length }})
+            </button>
+            @for (cat of platoService.categorias(); track cat.id) {
+            <button 
+                [class.activo]="categoriaSeleccionada() === cat.id"
+                (click)="categoriaSeleccionada.set(cat.id)">
+                {{ cat.nombre }}
+            </button>
+            }
+        </div>
+    </div>
+
+    @if (platoService.cargando()) {
+    <div class="cargando-contenedor">
+        <div class="spinner"></div>
+        <p>Cargando platos desde el servidor...</p>
+    </div>
+    } @else {
+    <!-- Tabla de platos -->
+    <div class="tabla-contenedor">
+        <table class="tabla-platos">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Descripción</th>
+                    <th style="text-align: right; width: 220px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (p of platosFiltrados(); track p.id) {
+                <tr>
+                    <td class="col-id">#{{ p.id }}</td>
+                    <td class="col-nombre">
+                        <a [routerLink]="['/platos', p.id]" class="enlace-plato-tabla" title="Ver detalle del plato">
+                            <strong>{{ p.nombre }}</strong>
+                        </a>
+                    </td>
+                    <td>
+                        <span class="tag-categoria tag-cat-{{ p.categoriaId }}">
+                            {{ platoService.obtenerNombreCategoria(p.categoriaId) }}
+                        </span>
+                    </td>
+                    <td class="col-precio">
+                        {{ p.precio | currency }}
+                    </td>
+                    <td class="col-desc">
+                        <span class="texto-truncado" title="{{ p.descripcion }}">
+                            {{ p.descripcion }}
+                        </span>
+                    </td>
+                    <td class="col-acciones">
+                        <a [routerLink]="['/platos', p.id]" class="btn-accion btn-ver" title="Ver detalle">
+                            👁️ Ver
+                        </a>
+                        <a [routerLink]="['/platos/editar', p.id]" class="btn-accion btn-editar" title="Editar plato">
+                            ✏️ Editar
+                        </a>
+                        <button (click)="solicitarEliminar(p)" class="btn-accion btn-eliminar" title="Eliminar plato">
+                            🗑️ Eliminar
+                        </button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="6" class="fila-vacia">
+                        <div class="contenido-vacio">
+                            <p>No se encontraron platos que coincidan con la búsqueda o filtro.</p>
+                            <a routerLink="/platos/nuevo" class="btn-nuevo">Crear plato ahora</a>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+
+    <!-- Modal de confirmación para eliminar -->
+    @if (platoAEliminar()) {
+    <div class="modal-fondo">
+        <div class="modal-caja">
+            <h3>Confirmar eliminación</h3>
+            <p>
+                ¿Estás seguro de que deseas eliminar el plato 
+                <strong>"{{ platoAEliminar()?.nombre }}"</strong> (ID #{{ platoAEliminar()?.id }})?
+            </p>
+            <p class="modal-aviso">Esta acción ejecutará <code>DELETE /platos/{{ platoAEliminar()?.id }}</code> en la API.</p>
+            
+            <div class="modal-acciones">
+                <button type="button" class="btn-cancelar" (click)="cancelarEliminar()" [disabled]="eliminando()">
+                    Cancelar
+                </button>
+                <button type="button" class="btn-confirmar-eliminar" (click)="ejecutarEliminar()" [disabled]="eliminando()">
+                    @if (eliminando()) { Eliminando... } @else { Sí, eliminar }
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+

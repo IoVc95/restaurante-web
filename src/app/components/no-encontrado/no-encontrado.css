@@ -1,0 +1,82 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.contenedor-404 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 55vh;
+}
+
+.tarjeta-404 {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    max-width: 520px;
+    border: 1px solid #EEEAE1;
+}
+
+.icono-404 {
+    font-size: 54px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.tarjeta-404 h1 {
+    margin: 0;
+    font-size: 64px;
+    color: var(--terracota);
+    line-height: 1;
+}
+
+.tarjeta-404 h2 {
+    margin: 12px 0;
+    font-size: 24px;
+    color: var(--verde);
+}
+
+.tarjeta-404 p {
+    margin: 0 0 28px 0;
+    color: var(--gris);
+    font-size: 15px;
+}
+
+.acciones-404 {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-principal {
+    padding: 12px 22px;
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-principal:hover {
+    background: var(--verde-claro);
+}
+
+.btn-secundario {
+    padding: 12px 22px;
+    background: #EAE5D9;
+    color: var(--carbon);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-secundario:hover {
+    background: #DFD9CB;
+}
+

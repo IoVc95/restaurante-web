@@ -1,0 +1,23 @@
+<article class="tarjeta">
+    <div class="tarjeta-cabecera">
+        <h3>
+            <a [routerLink]="['/platos', plato().id]" class="enlace-detalle" title="Ver detalle del plato">
+                {{ plato().nombre }}
+            </a>
+        </h3>
+        <a [routerLink]="['/platos', plato().id]" class="enlace-ver-mas" title="Ver ingredientes e información">
+            Ver detalle
+        </a>
+    </div>
+    <p>{{ plato().descripcion }}</p>
+    <strong>{{ plato().precio | currency:'USD' }}</strong>
+
+    <div class="acciones">
+        <button type="button" (click)="quitar.emit(plato())" [disabled]="cantidad() === 0" title="Quitar una unidad">−</button>
+        <span>{{ cantidad() }}</span>
+        <button type="button" (click)="agregar.emit(plato())" [disabled]="cantidad() >= 10" title="Añadir una unidad (máx. 10)">+</button>
+        @if (cantidad() >= 10) {
+        <small class="limite-aviso">Máx. 10</small>
+        }
+    </div>
+</article>
